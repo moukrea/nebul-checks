@@ -50,7 +50,9 @@ jobs:
   # The Mac (Apple silicon): ci.sh all, agent and products for macos-aarch64; then the iPhone, once a product declares it.
   macos:
     needs: guard
-    runs-on: macos-15
+    # macOS 26 and its Xcode: the crates' apple-metal needs the macOS 26 SDK (Metal's tensors); on macos-15 (Xcode 16.4) its build
+    # script fails (Apple 47925137132).
+    runs-on: macos-26
     timeout-minutes: 120
     permissions:
       contents: read
